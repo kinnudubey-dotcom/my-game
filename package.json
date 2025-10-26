@@ -1,0 +1,38 @@
+{
+  "name": "zombie-survival-3d",
+  "version": "1.0.0",
+  "description": "A thrilling 3D zombie survival game built with Three.js where you craft weapons from zombie corpses",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx http-server -p 8000",
+    "dev": "npx live-server --port=8000"
+  },
+  "keywords": [
+    "zombie",
+    "survival",
+    "3d",
+    "game",
+    "threejs",
+    "crafting",
+    "webgl",
+    "javascript"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/zombie-survival-3d.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/zombie-survival-3d/issues"
+  },
+  "homepage": "https://github.com/yourusername/zombie-survival-3d#readme",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

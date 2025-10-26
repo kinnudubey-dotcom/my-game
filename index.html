@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zombie Survival 3D - Craft & Survive</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.20.0/cannon.min.js"></script>
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="gameCanvas"></div>
+        
+        <!-- Game UI -->
+        <div id="gameUI">
+            <!-- Health Bar -->
+            <div id="healthBar">
+                <div id="healthFill"></div>
+                <span id="healthText">Health: 100/100</span>
+            </div>
+            
+            <!-- Time Display -->
+            <div id="timeDisplay">
+                <span id="timeText">Time: Dawn</span>
+            </div>
+            
+            <!-- Weapon Info -->
+            <div id="weaponInfo">
+                <span id="weaponText">Weapon: Fists (Dmg: 5)</span>
+            </div>
+            
+            <!-- Inventory -->
+            <div id="inventory">
+                <h3>Inventory</h3>
+                <div id="inventoryItems"></div>
+                <h4>Zombie Parts:</h4>
+                <div id="zombieParts">
+                    <div class="part-item">Bones: <span id="bones">0</span></div>
+                    <div class="part-item">Flesh: <span id="flesh">0</span></div>
+                    <div class="part-item">Teeth: <span id="teeth">0</span></div>
+                    <div class="part-item">Claws: <span id="claws">0</span></div>
+                    <div class="part-item">Blood: <span id="blood">0</span></div>
+                </div>
+            </div>
+            
+            <!-- Instructions -->
+            <div id="instructions">
+                <h4>3D Controls:</h4>
+                <p>WASD: Move</p>
+                <p>Mouse: Look around</p>
+                <p>Left Click: Attack</p>
+                <p>Shift: Run</p>
+                <p>C: Crafting</p>
+                <p>ESC: Pause</p>
+            </div>
+        </div>
+        
+        <!-- Crafting Menu -->
+        <div id="craftingMenu" class="hidden">
+            <div id="craftingPanel">
+                <h2>Crafting Menu</h2>
+                <div id="weaponGrid">
+                    <div class="weapon-item" data-weapon="bone_knife">
+                        <div class="weapon-icon">🦴</div>
+                        <div class="weapon-name">Bone Knife</div>
+                        <div class="weapon-req">Bones: 3, Wood: 2</div>
+                    </div>
+                    <div class="weapon-item" data-weapon="zombie_claw_gauntlet">
+                        <div class="weapon-icon">🦾</div>
+                        <div class="weapon-name">Zombie Claw Gauntlet</div>
+                        <div class="weapon-req">Claws: 4, Flesh: 2, Bones: 1</div>
+                    </div>
+                    <div class="weapon-item" data-weapon="blood_poison_dart">
+                        <div class="weapon-icon">💉</div>
+                        <div class="weapon-name">Blood Poison Dart</div>
+                        <div class="weapon-req">Blood: 3, Wood: 1, Teeth: 2</div>
+                    </div>
+                    <div class="weapon-item" data-weapon="bone_armor_chest">
+                        <div class="weapon-icon">🛡️</div>
+                        <div class="weapon-name">Bone Chestplate</div>
+                        <div class="weapon-req">Bones: 8, Flesh: 4, Cloth: 3</div>
+                    </div>
+                    <div class="weapon-item" data-weapon="flesh_healing_potion">
+                        <div class="weapon-icon">🧪</div>
+                        <div class="weapon-name">Flesh Healing Potion</div>
+                        <div class="weapon-req">Flesh: 2, Blood: 1, Water: 1</div>
+                    </div>
+                    <div class="weapon-item" data-weapon="bone_spear">
+                        <div class="weapon-icon">🔱</div>
+                        <div class="weapon-name">Bone Spear</div>
+                        <div class="weapon-req">Bones: 4, Wood: 3, Flesh: 1</div>
+                    </div>
+                </div>
+                <div id="craftingClose">Press ESC to close</div>
+            </div>
+        </div>
+        
+        <!-- Pause Menu -->
+        <div id="pauseMenu" class="hidden">
+            <div id="pausePanel">
+                <h2>PAUSED</h2>
+                <p>Press ESC to resume</p>
+            </div>
+        </div>
+        
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" class="hidden">
+            <div id="gameOverPanel">
+                <h2>GAME OVER</h2>
+                <p id="gameOverStats">Zombies Defeated: 0</p>
+                <p>Press R to restart</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game3d.js"></script>
+</body>
+</html>
